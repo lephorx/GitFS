@@ -56,8 +56,11 @@ print("Deleted all existing storage repositories")
 managedb.create_new_repo("preview_files")
 print("Preview repository 'preview_files' created")
 
-shutil.rmtree("./temp")
-shutil.rmtree("./repos")
+if os.path.exists("./repos"):
+    shutil.rmtree("./repos")
+if os.path.exists("./temp"):
+    shutil.rmtree("./temp")
+
 
 print("Cleaned up temp and repos directories")
 
