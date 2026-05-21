@@ -7,4 +7,4 @@ from splitter import splitFile
 def upload_file(file_path: str):
   splitFile(file_path)
 
-upload_file("sample-test-image.jpg")
+upload_file("sample_files/waterBottle.blend")

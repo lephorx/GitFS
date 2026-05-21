@@ -37,9 +37,9 @@ def check_repo_existence(repo_name: str) -> bool:
     except RuntimeError:
         return False
     
-def clone_repo(repo_name: str):
+def clone_repo(repo_url: str, repo_name: str):
     repo_path = f"./repos/{repo_name}"
-    run_command(["git", "clone", f"git@github.com:gitfstore/{repo_name}.git", repo_path])
+    gh(["repo", "clone", repo_url, repo_path])
     return repo_path
 
 def remove_local_repo(repo_name: str):
@@ -52,10 +52,11 @@ def delete_every_storage_repo():
     for repo in repos:
         delete_repo(repo["name"])
 
-def add_files(repo_name:str):
+def add_files(repo_name: str):
     repo_path = f"./repos/{repo_name}"
     run_command(["git", "-C", repo_path, "add", "."])
 
 def commit_files(name: str, repo_name: str):
     repo_path = f"./repos/{repo_name}"
     run_command(["git", "-C", repo_path, "commit", "-m", f"Add file: {name}"])
+    run_command(["git", "-C", repo_path, "push"])

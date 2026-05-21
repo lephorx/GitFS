@@ -1,5 +1,11 @@
 import sqlite3
 import os
+import shutil
+
+if os.path.exists("./db"):
+    shutil.rmtree("./db")
+
+print("Existing database deleted")
 
 os.makedirs("./db", exist_ok=True)
 
@@ -7,6 +13,7 @@ import managedb
  
 
 import ghcli_manager
+
 
 DB_PATH = "./db/gitfs.db"
 
@@ -48,6 +55,11 @@ print("Deleted all existing storage repositories")
 
 managedb.create_new_repo("preview_files")
 print("Preview repository 'preview_files' created")
+
+shutil.rmtree("./temp")
+shutil.rmtree("./repos")
+
+print("Cleaned up temp and repos directories")
 
 con.commit()
 con.close()
