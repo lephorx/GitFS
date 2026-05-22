@@ -9,7 +9,7 @@ DB_PATH = "./db/gitfs.db"
 con = sqlite3.connect(DB_PATH)
 cur = con.cursor()
 
-def repair_file(file_name: str):
+def reassemble(file_name: str):
   chunked_files_paths = []
   
   chunks = cur.execute(
@@ -34,9 +34,3 @@ def repair_file(file_name: str):
 
   for repo_dir in Path("./repos").iterdir():
     shutil.rmtree(repo_dir)
-  
-
-
-
-
-repair_file("97248d8e-e799-413f-9993-ddecc4286e97")
