@@ -221,5 +221,6 @@ db
 repos
 sample_files/*
 temp
-.DS_Store
 repaired
+.DS_Store
+**/.DS_Store

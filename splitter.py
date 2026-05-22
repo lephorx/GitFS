@@ -48,7 +48,7 @@ def splitFile(file_path):
       chunk_num += 1
 
   name = str(uuid.uuid4())
-  file_id = managedb.create_new_file(name, os.path.getsize(file_path), len(chunks_info))
+  file_id = managedb.create_new_file(name, os.path.getsize(file_path), len(chunks_info), file_path.name)
 
   for chunk in chunks_info:
     repo = get_available_repo(chunk["size"])

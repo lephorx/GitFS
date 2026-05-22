@@ -17,8 +17,8 @@ def create_new_repo(name: str = None):
     
     return result
 
-def create_new_file(name: str, fileSize: int, chunkCount: int):
-    cur.execute("INSERT INTO files (name, fileSize, chunkCount) VALUES (?, ?, ?)", (name, fileSize, chunkCount))
+def create_new_file(name: str, fileSize: int, chunkCount: int, originalName: str):
+    cur.execute("INSERT INTO files (name, fileSize, chunkCount, originalName) VALUES (?, ?, ?, ?)", (name, fileSize, chunkCount, originalName))
     con.commit()
     return cur.lastrowid
 

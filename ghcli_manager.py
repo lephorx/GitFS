@@ -1,6 +1,7 @@
 import sqlite3
 import subprocess
 import json
+import os
 
 DB_PATH = "./db/gitfs.db"
 con = sqlite3.connect(DB_PATH)
@@ -39,7 +40,8 @@ def check_repo_existence(repo_name: str) -> bool:
     
 def clone_repo(repo_url: str, repo_name: str):
     repo_path = f"./repos/{repo_name}"
-    gh(["repo", "clone", repo_url, repo_path])
+    if not os.path.exists(repo_path):
+        gh(["repo", "clone", repo_url, repo_path])
     return repo_path
 
 def remove_local_repo(repo_name: str):

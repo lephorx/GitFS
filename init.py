@@ -34,7 +34,8 @@ cur.executescript("""
         name         TEXT    NOT NULL,
         fileSize     INTEGER NOT NULL,
         chunkCount   INTEGER NOT NULL DEFAULT 0,
-        createdAt    INTEGER NOT NULL DEFAULT (unixepoch())
+        createdAt    INTEGER NOT NULL DEFAULT (unixepoch()),
+        originalName TEXT    NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS fileChunks (
