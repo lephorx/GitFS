@@ -1,3 +1,6 @@
 litedb
 github-cli
 pytest
+fastapi
+uvicorn
+psutil
